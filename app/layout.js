@@ -1,0 +1,28 @@
+import { Instrument_Serif, JetBrains_Mono, Caveat_Brush } from 'next/font/google';
+import './globals.css';
+
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument-serif', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-jetbrains-mono', display: 'swap' });
+const hand = Caveat_Brush({ subsets: ['latin'], weight: '400', variable: '--font-caveat-brush', display: 'swap' });
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
+
+export const metadata = {
+  metadataBase: new URL(SITE),
+  title: { default: 'Gap Radar · Weekend Fair Value', template: '%s · Gap Radar' },
+  description: 'Tokenized stocks trade 24/7. The stock market does not. Gap Radar uses live perp prices as weekend fair value and scores the call every Monday.',
+  openGraph: { images: ['/images/og.png'] },
+  twitter: { card: 'summary_large_image', images: ['/images/og.png'] },
+};
+
+export const viewport = {
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#FAF8F3' }, { media: '(prefers-color-scheme: dark)', color: '#0d0d0c' }],
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${serif.variable} ${mono.variable} ${hand.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}

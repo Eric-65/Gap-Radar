@@ -1,0 +1,124 @@
+/* ============ Gap Radar design tokens ============ */
+:root {
+  /* Lead colours: green, yellow, white */
+  --cg-green: #4cd000;
+  --cg-yellow: #ffd800;
+  --white: #ffffff;
+  --paper: #faf8f3;
+  --ink: #111111;
+  /* Accents: card frames only */
+  --cyan: #3ec6f2;
+  --pink: #f59bd0;
+  --mint: #2fe3c6;
+  --purple: #9945ff;
+
+  /* Semantic */
+  --under: var(--cg-green);   /* token cheap vs fair value */
+  --over: var(--pink);        /* token rich vs fair value */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: color-mix(in oklab, var(--ink) 60%, transparent);
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --card: var(--white);
+
+  /* Gradients */
+  --grad-cyan-mint: linear-gradient(160deg, var(--cyan), var(--mint));
+  --grad-yellow-white: linear-gradient(180deg, #fff6b8, var(--white));
+
+  /* Type */
+  --font-serif: var(--font-instrument-serif), 'Times New Roman', serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat-brush), 'Comic Sans MS', cursive;
+  --fs-hero: clamp(3.2rem, 14vw, 9rem);
+  --fs-h1: clamp(2.4rem, 9vw, 5.5rem);
+  --fs-h2: clamp(1.9rem, 6vw, 3.4rem);
+  --fs-mono: clamp(0.72rem, 2.6vw, 0.82rem);
+  --track: 0.08em;
+
+  /* Shape & motion */
+  --radius: 14px;
+  --frame: 10px;
+  --nav-h: 64px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Grid paper */
+  --grid-size: 22px;
+  --grid-line: color-mix(in oklab, var(--ink) 6%, transparent);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0d0d0c;
+    --fg: #f4f1ea;
+    --card: #181816;
+    --line: color-mix(in oklab, #fff 14%, transparent);
+    --muted: color-mix(in oklab, #fff 60%, transparent);
+    --grid-line: color-mix(in oklab, #fff 5%, transparent);
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0d0d0c;
+  --fg: #f4f1ea;
+  --card: #181816;
+  --line: color-mix(in oklab, #fff 14%, transparent);
+  --muted: color-mix(in oklab, #fff 60%, transparent);
+  --grid-line: color-mix(in oklab, #fff 5%, transparent);
+}
+
+/* ============ Base ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--fg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.55;
+  transition: background-color 0.6s var(--ease);
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 0.95; }
+.mono { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: var(--track); }
+.hand { font-family: var(--font-hand); color: var(--cg-yellow); }
+.muted { color: var(--muted); }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+.visually-hidden { position: absolute !important; clip: rect(0 0 0 0); width: 1px; height: 1px; overflow: hidden; }
+
+/* ============ Image slot placeholder ============ */
+.img-slot {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+}
+.img-slot--placeholder {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(-45deg, #ece8dc 0 14px, #f6f3ea 14px 28px);
+  border: 2px dashed color-mix(in oklab, var(--ink) 35%, transparent);
+  color: var(--ink);
+}
+.img-slot__label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.72rem;
+  background: var(--cg-yellow);
+  padding: 6px 10px;
+  border: 1.5px solid var(--ink);
+  text-align: center;
+  max-width: 90%;
+}
+.img-slot__label small { display: block; opacity: 0.7; font-size: 0.62rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
