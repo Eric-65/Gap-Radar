@@ -14,7 +14,7 @@ export const metadata = {
   metadataBase: new URL(SITE),
   title: { default: 'Gap Radar · Weekend Fair Value', template: '%s · Gap Radar' },
   description: 'Tokenized stocks trade 24/7. The stock market does not. Gap Radar uses live perp prices as weekend fair value and scores the call every Monday.',
-  openGraph: { images: ['/images/og.png'] },
+  openGraph: { type: 'website', siteName: 'Gap Radar', images: [{ url: '/images/og.png', width: 1200, height: 630, alt: 'Gap Radar: the weekend has a price' }] },
   twitter: { card: 'summary_large_image', images: ['/images/og.png'] },
 };
 
