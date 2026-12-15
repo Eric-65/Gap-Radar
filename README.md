@@ -44,7 +44,7 @@ Perpetual futures on these stocks also trade 24/7, with real leverage and fundin
 
 ## CoinGecko endpoints used
 
-All calls run **server-side** against `https://pro-api.coingecko.com/api/v3` with the `x-cg-pro-api-key` header, cached 30–60s. Paths and params were verified against CoinGecko’s official TypeScript SDK (`@coingecko/coingecko-typescript` v9.1.1, generated from their OpenAPI spec).
+All calls run **server-side** against `https://pro-api.coingecko.com/api/v3` with the `x-cg-pro-api-key` header, cached 30–60s. Paths and params were verified against CoinGecko’s API reference at docs.coingecko.com and the official TypeScript SDK.
 
 | Endpoint | Powers |
 |---|---|
@@ -53,7 +53,7 @@ All calls run **server-side** against `https://pro-api.coingecko.com/api/v3` wit
 | `GET /rwas/{id}/tickers` | Per-issuer price, cheapest version |
 | `GET /rwas/{id}/market_chart?days=14&interval=hourly` | Stock chart (weekends shaded), scorecard history |
 | `GET /derivatives/underlyings?underlying_type=rwa&rwa_ids=…` | Funding, open interest, perp volume per stock (the `rwa_ids` filter) |
-| `GET /derivatives` | Live perp price per venue: the weekend fair value |
+| `GET /derivatives?rwa_ids=…&contract_type=perpetual` | Live perp price per venue: the weekend fair value |
 | `GET /onchain/pools/megafilter?networks=solana&quote_token_preset=rwa_stock` | Most active Solana pools for tokenized stocks (Megafilter `rwa_stock` preset) |
 | `GET /onchain/networks/solana/tokens/{address}/pools` | Solana pools for the token you can buy |
 | `GET /onchain/networks/solana/trending_pools` | Trending on Solana, for context |
@@ -61,7 +61,7 @@ All calls run **server-side** against `https://pro-api.coingecko.com/api/v3` wit
 | `GET /global/fear_and_greed_chart?days=7` | Fear & Greed on the board |
 | `status.coingecko.com` | Live API status dot in the floating badge |
 
-> Note: the `rwa_ids` filter lives on `/derivatives/underlyings`. The derivatives tickers endpoint is `/derivatives` and takes no filter, so tickers are matched to each stock server-side.
+> Note: the derivatives tickers endpoint is `/derivatives` (not `/derivatives/tickers`). Both it and `/derivatives/underlyings` take the `rwa_ids` filter; tickers are matched to each stock by `rwa_id`, with a price sanity check.
 
 ## Prior art
 
