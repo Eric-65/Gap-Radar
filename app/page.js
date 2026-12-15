@@ -15,7 +15,7 @@ export default async function Home() {
       <section className="wrap" style={{ padding: '32px 0' }}>
         <h1 className="serif" style={{ fontSize: 'var(--fs-hero)', margin: 0 }}>Gap Radar</h1>
         <p className="mono">Weekend fair value for tokenized stocks · data: {stats.source}</p>
-        <p className="mono">Live gaps {stats.liveGaps} · Tokens tracked {stats.tokensTracked} · Weekend hit rate {fmtPct(stats.hitRate, 0)}</p>
+        <p className="mono">Live gaps {stats.liveGaps} · Tokens tracked {stats.tokensTracked} · Weekend hit rate {fmtPct(stats.hitRate, 0).replace('+', '')}</p>
         <nav className="mono" style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
           <Link href="/board">Board →</Link><Link href="/scorecard">Scorecard →</Link><Link href="/docs-map">Docs map →</Link>
         </nav>

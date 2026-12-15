@@ -43,8 +43,12 @@ export default function ImageSlot({ slot, className = '', style, priority = fals
   return (
     <div className={`${cls} img-slot--placeholder`} style={style} role="img" aria-label={`${slot?.label} placeholder: ${slot?.alt}`}>
       <span className="img-slot__label">
-        {slot?.label}
-        <small>/public/images/{slot?.file}</small>
+        <strong>{slot?.label}</strong>
+        {slot?.where && <span className="img-slot__where">{slot.where}</span>}
+        {slot?.brief && <span className="img-slot__brief">{slot.brief}</span>}
+        <small>
+          {slot?.size && <>{slot.size}<br /></>}/public/images/{slot?.file}
+        </small>
       </span>
       {children}
     </div>
