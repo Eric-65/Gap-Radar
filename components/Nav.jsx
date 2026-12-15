@@ -7,7 +7,7 @@ const LINKS = [
   ['/', 'Home', '00'],
   ['/board', 'Live Board', '01'],
   ['/scorecard', 'Monday Call', '02'],
-  ['/stock/tsla', 'Stock Page', '03'],
+  ['/stock/tesla', 'Stock Page', '03'],
   ['/docs-map', 'Docs Map', '04'],
 ];
 
