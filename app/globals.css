@@ -324,7 +324,7 @@ table { border-collapse: collapse; }
 .row__gap { text-align: right; }
 .row__gap b { font-family: var(--font-serif); font-size: 2rem; line-height: 1; font-weight: 400; display: block; }
 .row__meta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px; border-top: 1.5px dashed rgba(17,17,17,.3); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.row__meta span { display: block; opacity: 0.65; font-size: 0.6rem; }
+.row__meta > div > span:first-child { display: block; opacity: 0.65; font-size: 0.6rem; }
 @container (min-width: 720px) {
   .row a { grid-template-columns: 56px 1.3fr repeat(6, 1fr); }
   .row__meta { grid-column: auto; display: contents; }

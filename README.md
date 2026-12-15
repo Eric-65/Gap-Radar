@@ -28,7 +28,12 @@ Perpetual futures on these stocks also trade 24/7, with real leverage and fundin
 3. **Monday Scorecard:** for each recent weekend, did the weekend price land closer to Monday’s open than Friday’s close did? The hit rate is the headline number.
 4. **Docs Map:** every CoinGecko endpoint used, what it powers, and a docs link. Every data panel carries a “Powered by CoinGecko · endpoint ↗” link too.
 
-### How the gap is computed
+#### First results (live data, 15 Dec 2026)
+
+- **Scorecard:** across the last 10 weekends and 8 most-traded tokenized stocks, the weekend price called Monday’s open better than Friday’s close **77% of the time (57 / 74)**. Average miss: **2.3%** for the weekend call vs **4.5%** for Friday’s close.
+- **Board:** 24 of 25 tracked stocks have live perps (2–39 venues each). On the same snapshot, the stale view flagged CRCL −6.8%, COIN −6.3%, SKHY −5.2% and ORCL +8.9%; against live perps every one sat within ±0.3%. Those are false signals the stale reference creates.
+
+## How the gap is computed
 
 | Term | Definition |
 |---|---|

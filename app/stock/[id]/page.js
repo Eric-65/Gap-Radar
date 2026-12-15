@@ -31,7 +31,9 @@ export default async function Stock({ params }) {
   const { asset: a, source, market } = await getStock(id);
   const priced = a.tokens.filter((t) => t.price != null);
   const cheapest = priced.length ? priced.reduce((m, t) => (t.price < m.price ? t : m)) : null;
-  const sol = a.tokens.find((t) => t.solanaMint);
+  // Buy the cheapest version that lives on Solana.
+  const solTokens = a.tokens.filter((t) => t.solanaMint);
+  const sol = solTokens.filter((t) => t.price != null).sort((x, y) => x.price - y.price)[0] || solTokens[0];
   const solMap = new Map((a.solanaChart || []).map(([t, p]) => [Math.round(t / 3600e3), p]));
   const chart = (a.chart || []).map(([t, p]) => ({ t, price: p, sol: solMap.get(Math.round(t / 3600e3)) ?? null }));
   const s = signal(a.fairGap);
