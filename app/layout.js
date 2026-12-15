@@ -1,5 +1,8 @@
 import { Instrument_Serif, JetBrains_Mono, Caveat_Brush } from 'next/font/google';
 import './globals.css';
+import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
+import StatusBadge from '@/components/StatusBadge';
 
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument-serif', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-jetbrains-mono', display: 'swap' });
@@ -16,13 +19,19 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#FAF8F3' }, { media: '(prefers-color-scheme: dark)', color: '#0d0d0c' }],
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#FFD800' }, { media: '(prefers-color-scheme: dark)', color: '#0d0d0c' }],
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${serif.variable} ${mono.variable} ${hand.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="visually-hidden">Skip to content</a>
+        <Nav />
+        <div id="main">{children}</div>
+        <Footer />
+        <StatusBadge />
+      </body>
     </html>
   );
 }
