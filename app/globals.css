@@ -390,3 +390,9 @@ table { border-collapse: collapse; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Fixes: slot used as the absolutely-positioned layer itself */
+.img-slot.footer__media { position: absolute; inset: 0; }
+.footer__media::after { z-index: 1; }
+/* Scrim so banner titles stay readable over bright photos */
+.banner::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(17,17,17,0) 35%, rgba(17,17,17,.7) 100%); }
