@@ -77,9 +77,8 @@ export default function BoardClient({ initial }) {
                 <motion.li key={r.id} layout transition={{ type: 'spring', stiffness: 420, damping: 40 }} className={`row row--${s}`}>
                   <Link href={`/stock/${r.id}`}>
                     <span className="row__logo" aria-hidden>
-                      {r.image ? (
-                        <img src={r.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.replaceWith(document.createTextNode(r.symbol?.slice(0, 4) || '')); }} />
-                      ) : r.symbol?.slice(0, 4)}
+                      <span>{r.symbol?.slice(0, 4)}</span>
+                      {r.image && <i style={{ backgroundImage: `url("${r.image}")` }} />}
                     </span>
                     <span>
                       <span className="row__name">{r.symbol}</span>

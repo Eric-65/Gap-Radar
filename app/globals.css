@@ -319,7 +319,8 @@ table { border-collapse: collapse; }
 .row--fair { background: var(--white); }
 .row a { text-decoration: none; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; }
 .row__logo { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--ink); background: var(--cg-yellow); display: grid; place-items: center; font-weight: 700; font-size: 0.7rem; overflow: hidden; }
-.row__logo img { width: 100%; height: 100%; object-fit: cover; }
+.row__logo { position: relative; }
+.row__logo i { position: absolute; inset: 0; background: center / cover no-repeat; border-radius: 50%; }
 .row__name { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1; }
 .row__gap { text-align: right; }
 .row__gap b { font-family: var(--font-serif); font-size: 2rem; line-height: 1; font-weight: 400; display: block; }
