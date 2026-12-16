@@ -1,7 +1,7 @@
 'use client';
 import { ResponsiveContainer, ComposedChart, Line, XAxis, YAxis, Tooltip, ReferenceArea, ReferenceLine, CartesianGrid } from 'recharts';
 
-const fmtDay = (t) => new Date(t).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' });
+const fmtDay = (t) => new Date(t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' });
 
 /** Price chart with weekend windows (Fri 16:00 → Mon 09:30 ET) shaded pink. */
 export default function PriceChart({ data, weekends, perp, close }) {
@@ -16,7 +16,7 @@ export default function PriceChart({ data, weekends, perp, close }) {
         <XAxis dataKey="t" type="number" scale="time" domain={['dataMin', 'dataMax']} tickFormatter={fmtDay} tick={{ fontSize: 10, fontFamily: 'var(--font-mono)' }} minTickGap={30} />
         <YAxis domain={['auto', 'auto']} width={52} tick={{ fontSize: 10, fontFamily: 'var(--font-mono)' }} tickFormatter={(v) => `$${v.toFixed(0)}`} />
         <Tooltip
-          labelFormatter={(t) => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric' })}
+          labelFormatter={(t) => new Date(t).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', timeZoneName: 'short' })}
           formatter={(v, n) => [`$${Number(v).toFixed(2)}`, n]}
           contentStyle={{ border: '2px solid #111', borderRadius: 10, fontFamily: 'var(--font-mono)', fontSize: 12 }}
         />

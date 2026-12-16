@@ -19,7 +19,7 @@ No wallet, login or install needed. Everything below is live data.
 5. **Open the [Monday Scorecard](https://gap-radar-phi.vercel.app/scorecard).** Did the weekend price predict Monday’s open better than Friday’s close? The hit rate is the giant yellow number.
 6. **Open the [Docs Map](https://gap-radar-phi.vercel.app/docs-map)** to see every CoinGecko endpoint and what it powers. Every data panel also links to its endpoint (“Powered by CoinGecko · /endpoint ↗”).
 
-> **Best time to look:** Friday 4 PM to Monday 9:30 AM New York time (Fri 10 PM to Mon 3:30 PM Lagos). During US market hours, tokens and perps track the stock closely, so most rows read “Fair”, which is correct. The board says so with a note.
+> **Best time to look:** Friday 4 PM to Monday 9:30 AM New York time (Fri 21:00 to Mon 14:30 UTC in winter, an hour earlier during US daylight saving). The board converts this window to your own time zone. During US market hours, tokens and perps track the stock closely, so most rows read “Fair”, which is correct. The board says so with a note.
 
 ---
 

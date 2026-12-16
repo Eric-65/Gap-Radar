@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { LayoutGroup, motion } from 'framer-motion';
 import Ticker from '@/components/Ticker';
+import LocalWindow from '@/components/LocalWindow';
 import { MODES, gapFor, signal, sortRows, falseSignals, fmtUsd, fmtPct, fmtCompact } from '@/lib/gap';
 import { formatCountdown } from '@/lib/market';
 
@@ -48,7 +49,7 @@ export default function BoardClient({ initial }) {
           </p>
           {!data.market.weekend && (
             <p className="weekday-note mono">
-              {data.market.open ? 'Markets are open, so gaps are small.' : 'Markets are closed for the night.'} Gap Radar matters most from Friday 10 PM to Monday 3:30 PM Lagos time (Fri 4 PM – Mon 9:30 AM New York).
+              {data.market.open ? 'Markets are open, so gaps are small.' : 'Markets are closed for the night.'} Gap Radar matters most from Friday 4 PM to Monday 9:30 AM New York time.<LocalWindow />
             </p>
           )}
           <div className="toggle" role="tablist" aria-label="Reference price">
