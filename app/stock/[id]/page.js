@@ -129,7 +129,7 @@ export default async function Stock({ params }) {
 
           <div className="btn-row">
             {sol ? (
-              <Button href={`https://jup.ag/swap/USDC-${sol.solanaMint}`} variant="green">Buy {sol.symbol} via Jupiter</Button>
+              <Button href={`/go/${(a.symbol || a.id).toLowerCase()}`} variant="green" prefetch={false}>Buy {sol.symbol} via Jupiter</Button>
             ) : (
               <span className="tag">No Solana token for this stock yet</span>
             )}

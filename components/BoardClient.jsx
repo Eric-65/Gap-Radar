@@ -46,6 +46,11 @@ export default function BoardClient({ initial }) {
           <p className="mono" style={{ maxWidth: '52ch', margin: 0 }}>
             Compare each token with <b>{MODES[mode].label.toLowerCase()}</b>. Flip the switch: {fakes} of {data.rows.length} signals change when you stop trusting Friday.
           </p>
+          {!data.market.weekend && (
+            <p className="weekday-note mono">
+              {data.market.open ? 'Markets are open, so gaps are small.' : 'Markets are closed for the night.'} Gap Radar matters most from Friday 10 PM to Monday 3:30 PM Lagos time (Fri 4 PM – Mon 9:30 AM New York).
+            </p>
+          )}
           <div className="toggle" role="tablist" aria-label="Reference price">
             <motion.span
               className={`toggle__pill toggle__pill--${mode}`}

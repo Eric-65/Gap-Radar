@@ -397,3 +397,7 @@ table { border-collapse: collapse; }
 .footer__media::after { z-index: 1; }
 /* Scrim so banner titles stay readable over bright photos */
 .banner::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(17,17,17,0) 35%, rgba(17,17,17,.7) 100%); }
+
+.weekday-note { margin: 0; max-width: 60ch; padding: 10px 14px; background: var(--white); color: var(--ink); border: 2px dashed var(--ink); border-radius: 12px; font-size: 0.68rem; }
+.go { min-height: 70vh; display: grid; place-content: center; gap: 18px; text-align: center; padding: 24px; }
+.go h1 { font-size: var(--fs-h2); }
