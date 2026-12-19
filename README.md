@@ -4,6 +4,8 @@
 
 **▶ Live app: [gap-radar-phi.vercel.app](https://gap-radar-phi.vercel.app)** · Built on the [CoinGecko API](https://www.coingecko.com/en/api) for *Long Tail: A Solana Hackathon* (CoinGecko × Superteam), Trading & Financial Markets track.
 
+**Jump to:** [Try it](#try-it-in-2-minutes-for-judges) · [The problem](#the-problem) · [How it works](#how-it-works) · [Roadmap](#roadmap) · [Run it locally](#run-it-locally) · Full docs on Notion (coming soon)
+
 ![Gap Radar landing page](docs/screenshots/desktop-home.jpg)
 
 ---
@@ -125,6 +127,7 @@ All calls run **server-side** against `https://pro-api.coingecko.com/api/v3` wit
 - **Gap alerts.** Pick a token and get a message when its gap against the perp passes your threshold.
 - **US market holidays and early closes**, so long weekends get the right window and countdown.
 - **Board controls:** your own threshold (default 0.5%), filter by issuer, hide thin markets.
+- **Full documentation on Notion:** a user guide, the fair-value and Scorecard method in depth, and the endpoint reference. Linked here when it’s live.
 
 ### 🧭 Later
 - **Better fair value:** weight perp venues by volume and open interest instead of a plain median, and add a funding-adjusted price.
