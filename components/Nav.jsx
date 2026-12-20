@@ -9,6 +9,7 @@ const LINKS = [
   ['/scorecard', 'Monday Call', '02'],
   ['/stock/tesla', 'Stock Page', '03'],
   ['/docs-map', 'Docs Map', '04'],
+  ['/docs', 'Docs', '05'],
 ];
 
 export default function Nav() {

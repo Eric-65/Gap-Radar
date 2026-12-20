@@ -2,6 +2,7 @@
 
 * [Welcome to Gap Radar](README.md)
 * [Quick start](quick-start.md)
+* [Test it yourself](testing.md)
 
 ## Use Gap Radar
 

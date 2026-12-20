@@ -4,7 +4,7 @@
 
 **▶ Live app: [gap-radar-phi.vercel.app](https://gap-radar-phi.vercel.app)** · Built on the [CoinGecko API](https://www.coingecko.com/en/api) for *Long Tail: A Solana Hackathon* (CoinGecko × Superteam), Trading & Financial Markets track.
 
-**Jump to:** [Try it](#try-it-in-2-minutes-for-judges) · [The problem](#the-problem) · [How it works](#how-it-works) · [Roadmap](#roadmap) · [Run it locally](#run-it-locally) · [Full docs](docs/README.md) · [Test it yourself](TESTING.md)
+**Jump to:** [Try it](#try-it-in-2-minutes-for-judges) · [The problem](#the-problem) · [How it works](#how-it-works) · [Roadmap](#roadmap) · [Run it locally](#run-it-locally) · [Docs](https://gap-radar-phi.vercel.app/docs) · [Test it yourself](https://gap-radar-phi.vercel.app/docs/testing)
 
 ![Gap Radar landing page](docs/screenshots/desktop-home.jpg)
 
@@ -121,7 +121,7 @@ All calls run **server-side** against `https://pro-api.coingecko.com/api/v3` wit
 - **Buy via Jupiter** into the cheapest Solana version
 - Monday Scorecard over the last 10 weekends, and the Docs Map
 - Demo-data fallback, live CoinGecko status badge, weekend window shown in the viewer’s own time zone
-- [Full documentation](docs/README.md): user guide, method in depth, developer reference and glossary, set up for GitBook
+- [Docs inside the app](https://gap-radar-phi.vercel.app/docs): user guide, method in depth, developer reference, glossary and a tickable test checklist. The same Markdown in [docs/](docs/README.md) also works with GitBook
 
 ### 🔜 Next
 - **Score the real perp call.** Save the perp fair value every Monday at 09:00 ET, so new weekends are scored on the perp itself, not the 24/7 token price.
@@ -160,7 +160,7 @@ npm run dev                  # http://localhost:3000
 | `GAP_RADAR_DEMO` | No | `true` forces demo data |
 | `NEXT_PUBLIC_SITE_URL` | No | Public URL for share cards (defaults to the Vercel production domain) |
 
-Production build: `npm run build && npm start`. Unit tests: `npm test` (no API key needed). Hands-on checklist: [TESTING.md](TESTING.md).
+Production build: `npm run build && npm start`. Unit tests: `npm test` (no API key needed). Hands-on checklist: [/docs/testing](https://gap-radar-phi.vercel.app/docs/testing) (source: [docs/testing.md](docs/testing.md)).
 
 **Deploy to Vercel:** import the repo, add `COINGECKO_API_KEY` under Settings → Environment Variables (Production and Preview), and deploy. Turn on Web Analytics in the project to count visitors; Buy clicks show up as page views of `/go/{symbol}`.
 

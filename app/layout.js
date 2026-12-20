@@ -1,4 +1,4 @@
-import { Instrument_Serif, JetBrains_Mono, Caveat_Brush } from 'next/font/google';
+import { Instrument_Serif, JetBrains_Mono, Caveat_Brush, Manrope } from 'next/font/google';
 import './globals.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -7,6 +7,8 @@ import { Analytics } from '@vercel/analytics/next';
 
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument-serif', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-jetbrains-mono', display: 'swap' });
+// Readable sans for long-form docs pages only (not preloaded elsewhere).
+const sans = Manrope({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--font-manrope', display: 'swap', preload: false });
 const hand = Caveat_Brush({ subsets: ['latin'], weight: '400', variable: '--font-caveat-brush', display: 'swap' });
 
 // Share cards must point at the public production domain: per-deployment URLs are login-protected,
@@ -31,7 +33,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable} ${hand.variable}`}>
+    <html lang="en" className={`${serif.variable} ${mono.variable} ${hand.variable} ${sans.variable}`}>
       <body>
         <a href="#main" className="visually-hidden">Skip to content</a>
         <Nav />

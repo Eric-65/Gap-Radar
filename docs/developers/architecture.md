@@ -13,6 +13,7 @@ app/                 pages and /api/* route handlers
   stock/[id]/        stock pages
   scorecard/         Monday Scorecard
   docs-map/          endpoint map
+  docs/              these docs, rendered from /docs/*.md
   go/[id]/           Buy redirect to Jupiter (counted as a page view)
   api/               JSON routes
 components/          Nav, BoardClient, PriceChart, StatusBadge, LocalWindow, ...
@@ -22,6 +23,8 @@ lib/gap.js           gap maths, signals, scoring and formatting
 lib/market.js        US market clock, weekend window and countdown
 lib/endpoints.js     endpoint catalogue that feeds the Docs Map
 lib/demo.js          demo dataset
+lib/docs.js          renders /docs Markdown (sidebar from SUMMARY.md)
+tests/unit/          Vitest unit tests (npm test)
 ```
 
 ## Data flow

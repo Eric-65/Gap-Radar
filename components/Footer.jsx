@@ -13,6 +13,8 @@ export default function Footer() {
           <li><Link href="/board">Live board</Link></li>
           <li><Link href="/scorecard">Monday scorecard</Link></li>
           <li><Link href="/docs-map">Docs map</Link></li>
+          <li><Link href="/docs">Docs</Link></li>
+          <li><Link href="/docs/testing">Test it yourself</Link></li>
           <li><a href="https://www.coingecko.com/learn/tokenized-stock-perpetuals-price-discovery" target="_blank" rel="noopener noreferrer">The research ↗</a></li>
         </ul>
         <p className="mono muted" style={{ color: 'rgba(255,255,255,.7)', maxWidth: '60ch', margin: 0 }}>

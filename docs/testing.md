@@ -1,6 +1,10 @@
-# Test Gap Radar yourself
+---
+description: A hands-on checklist for trying Gap Radar like a real user, on your phone.
+---
 
-A hands-on checklist for trying Gap Radar like a real user, on your phone, at https://gap-radar-phi.vercel.app. It takes about 20 minutes. Tick each box when it works. If something doesn't, note it with the [bug report](#if-something-is-wrong) format at the end.
+# Test it yourself
+
+Work through this on your phone at https://gap-radar-phi.vercel.app. It takes about 20 minutes. Tick each box when it works; in the app, your ticks are saved on your device, so you can stop and come back. If something doesn't work, note it with the [bug report](#if-something-is-wrong) format at the end.
 
 > **Best time:** the weekend, from Friday 4 PM to Monday 9:30 AM New York time. That's when gaps are real. Run [part 9](#9-on-a-weekday) once on a weekday too.
 
@@ -110,7 +114,7 @@ I saw:
 
 ## Automated tests (for developers)
 
-The repo also has 67 automated unit tests for the maths, the market clock, the data matching and API-key safety. They use a fake CoinGecko, so they need no key and cost no API calls:
+The repo also has 74 automated unit tests for the maths, the market clock, the data matching, the docs' links and API-key safety. They use a fake CoinGecko, so they need no key and cost no API calls:
 
 ```bash
 npm install
