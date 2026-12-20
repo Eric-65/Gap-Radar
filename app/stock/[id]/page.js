@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import ImageSlot from '@/components/ImageSlot';
 import Button from '@/components/Button';
 import CgLink from '@/components/CgLink';
@@ -28,7 +29,9 @@ function weekendWindows(points) {
 
 export default async function Stock({ params }) {
   const { id } = await params;
-  const { asset: a, source, market } = await getStock(id);
+  const stock = await getStock(id);
+  if (!stock) notFound();
+  const { asset: a, source, market } = stock;
   const priced = a.tokens.filter((t) => t.price != null);
   const cheapest = priced.length ? priced.reduce((m, t) => (t.price < m.price ? t : m)) : null;
   // Buy the cheapest version that lives on Solana.

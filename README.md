@@ -4,7 +4,7 @@
 
 **▶ Live app: [gap-radar-phi.vercel.app](https://gap-radar-phi.vercel.app)** · Built on the [CoinGecko API](https://www.coingecko.com/en/api) for *Long Tail: A Solana Hackathon* (CoinGecko × Superteam), Trading & Financial Markets track.
 
-**Jump to:** [Try it](#try-it-in-2-minutes-for-judges) · [The problem](#the-problem) · [How it works](#how-it-works) · [Roadmap](#roadmap) · [Run it locally](#run-it-locally) · [Full docs](docs/README.md)
+**Jump to:** [Try it](#try-it-in-2-minutes-for-judges) · [The problem](#the-problem) · [How it works](#how-it-works) · [Roadmap](#roadmap) · [Run it locally](#run-it-locally) · [Full docs](docs/README.md) · [Test it yourself](TESTING.md)
 
 ![Gap Radar landing page](docs/screenshots/desktop-home.jpg)
 
@@ -160,7 +160,7 @@ npm run dev                  # http://localhost:3000
 | `GAP_RADAR_DEMO` | No | `true` forces demo data |
 | `NEXT_PUBLIC_SITE_URL` | No | Public URL for share cards (defaults to the Vercel production domain) |
 
-Production build: `npm run build && npm start`.
+Production build: `npm run build && npm start`. Unit tests: `npm test` (no API key needed). Hands-on checklist: [TESTING.md](TESTING.md).
 
 **Deploy to Vercel:** import the repo, add `COINGECKO_API_KEY` under Settings → Environment Variables (Production and Preview), and deploy. Turn on Web Analytics in the project to count visitors; Buy clicks show up as page views of `/go/{symbol}`.
 

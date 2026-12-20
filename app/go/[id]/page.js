@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import JupiterRedirect from '@/components/JupiterRedirect';
 import { getStock } from '@/lib/data';
 
@@ -9,7 +10,9 @@ export const metadata = { title: 'Opening Jupiter', robots: { index: false } };
 
 export default async function Go({ params }) {
   const { id } = await params;
-  const { asset: a } = await getStock(id);
+  const stock = await getStock(id);
+  if (!stock) notFound();
+  const { asset: a } = stock;
   const sol = a.tokens.filter((t) => t.solanaMint).sort((x, y) => (x.price ?? Infinity) - (y.price ?? Infinity))[0];
   if (!sol) {
     return (
